@@ -1,0 +1,125 @@
+.hero {
+    background: #f8f5f2;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 80px;
+}
+
+.hero-left {
+    flex: 1;
+}
+
+.hero-tag {
+    color: #0f4c5c;
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.hero-left h1 {
+    font-size: 60px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-left p {
+    color: #666;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.shop-btn {
+    padding: 16px 35px;
+    border: none;
+    border-radius: 50px;
+    background: #0f4c5c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image-container{
+    width:500px;
+    height:600px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.hero-model{
+    width:80%;
+    height:auto;
+    object-fit:contain;
+    position:relative;
+    z-index:2;
+}
+
+.hero-circle{
+    width:380px;
+    height:380px;
+    background:#e8c9c9;
+    border-radius:50%;
+    position:absolute;
+    right:40px;
+    top:60px;
+    z-index:1;
+}
+.hero-features{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.feature-item{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.feature-icon{
+    width:50px;
+    height:50px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    background:#ffffff;
+    color:#0f4c5c;
+    font-size:22px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    flex-shrink:0;
+}
+
+.feature-item h4{
+    margin:0;
+    font-size:16px;
+    font-weight:600;
+    color:#222;
+}
+
+.feature-item p{
+    margin:4px 0 0;
+    font-size:13px;
+    color:#666;
+    line-height:1.5;
+}
+

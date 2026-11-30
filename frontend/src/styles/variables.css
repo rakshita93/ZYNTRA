@@ -1,0 +1,92 @@
+:root{
+
+    /* ================= COLORS ================= */
+
+    --primary-color:#0F4C5C;
+    --primary-light:#2A6F82;
+
+    --secondary-color:#E29578;
+
+    --background:#FAF8F5;
+
+    --surface:#FFFFFF;
+
+    --text-primary:#222222;
+
+    --text-secondary:#666666;
+
+    --border-color:#E5E5E5;
+
+    --success:#2E7D32;
+
+    --danger:#D32F2F;
+
+    --warning:#F9A825;
+
+
+
+    /* ================= TYPOGRAPHY ================= */
+
+    --font-family:'Poppins',sans-serif;
+
+    --heading-font:'Playfair Display',serif;
+
+
+
+    /* ================= FONT SIZE ================= */
+
+    --fs-xs:12px;
+
+    --fs-sm:14px;
+
+    --fs-md:16px;
+
+    --fs-lg:20px;
+
+    --fs-xl:28px;
+
+    --fs-xxl:48px;
+
+
+
+    /* ================= SPACING ================= */
+
+    --space-xs:6px;
+
+    --space-sm:12px;
+
+    --space-md:18px;
+
+    --space-lg:30px;
+
+    --space-xl:50px;
+
+
+
+    /* ================= BORDER ================= */
+
+    --radius-sm:6px;
+
+    --radius-md:12px;
+
+    --radius-lg:20px;
+
+    --radius-round:999px;
+
+
+
+    /* ================= SHADOW ================= */
+
+    --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+
+    --shadow-md:0 8px 20px rgba(0,0,0,.10);
+
+    --shadow-lg:0 10px 35px rgba(0,0,0,.15);
+
+
+
+    /* ================= TRANSITION ================= */
+
+    --transition:.3s ease;
+
+}

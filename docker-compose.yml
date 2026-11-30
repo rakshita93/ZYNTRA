@@ -1,0 +1,127 @@
+services:
+  # ==========================================
+  # 1. Frontend: React + Vite + Nginx
+  # ==========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: zyntra-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - zyntra-network
+
+  # ==========================================
+  # 2. Backend: Node.js + Express API
+  # ==========================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: zyntra-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: zyntra_user
+      DB_PASSWORD: zyntra_secure_pass123
+      DB_NAME: zyntra_db
+      REDIS_URL: redis://redis:6379
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+      MINIO_BUCKET: product-images
+      JWT_SECRET: zyntra_super_secret_jwt_key_2026
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_started
+    networks:
+      - zyntra-network
+
+  # ==========================================
+  # 3. Database: PostgreSQL 16
+  # ==========================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: zyntra-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: zyntra_user
+      POSTGRES_PASSWORD: zyntra_secure_pass123
+      POSTGRES_DB: zyntra_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zyntra_user -d zyntra_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - zyntra-network
+
+  # ==========================================
+  # 4. Cache: Redis
+  # ==========================================
+  redis:
+    image: redis:7-alpine
+    container_name: zyntra-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - zyntra-network
+
+  # ==========================================
+  # 5. Image Storage: MinIO Object Storage
+  # ==========================================
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: zyntra-minio
+    restart: always
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - zyntra-network
+
+# ==========================================
+# Persistent Storage Volumes
+# ==========================================
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  minio_data:
+    driver: local
+
+# ==========================================
+# Isolated Container Network
+# ==========================================
+networks:
+  zyntra-network:
+    driver: bridge
