@@ -1,10 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  FiUser,
-  FiMail,
-  FiPhone,
-  FiMapPin,
   FiPackage,
   FiHeart,
   FiShield,

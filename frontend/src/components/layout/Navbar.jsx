@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   FiSearch,
@@ -30,14 +30,16 @@ function Navbar() {
   const userMenuRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const [prevPath, setPrevPath] = useState(location.pathname);
 
   // Close menus when route changes
-  useEffect(() => {
+  if (prevPath !== location.pathname) {
+    setPrevPath(location.pathname);
     setIsSearchOpen(false);
     setIsUserMenuOpen(false);
     setIsMobileMenuOpen(false);
     setIsCategoryDropdownOpen(false);
-  }, [location.pathname]);
+  }
 
   // Click outside to close user dropdown
   useEffect(() => {

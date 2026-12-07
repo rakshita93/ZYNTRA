@@ -1,0 +1,59 @@
+name: Trivy SCA & Security Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  trivy-fs-scan:
+    name: Trivy Filesystem & Dependency SCA Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability & misconfiguration scan (Repo SCA)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "vuln,misconfig,secret"
+          format: "table"
+          severity: "CRITICAL,HIGH,MEDIUM"
+          ignore-unfixed: true
+          exit-code: "0"
+
+  trivy-image-scan:
+    name: Trivy Docker Image Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker images for scanning
+        run: |
+          docker build -t zyntra-backend:latest ./backend
+          docker build -t zyntra-frontend:latest ./frontend
+
+      - name: Scan Backend Docker image
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "zyntra-backend:latest"
+          format: "table"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "0"
+
+      - name: Scan Frontend Docker image
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "zyntra-frontend:latest"
+          format: "table"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "0"

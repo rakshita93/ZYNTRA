@@ -1,12 +1,11 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   FiCheckCircle,
   FiTruck,
   FiCreditCard,
   FiMapPin,
   FiShield,
-  FiShoppingBag,
   FiArrowRight,
 } from "react-icons/fi";
 import { useCart } from "../../context/CartContext";
@@ -19,8 +18,7 @@ import "../../styles/pages/checkout.css";
 function Checkout() {
   const { cartItems, totalItems, subtotal, shippingFee, finalTotal, totalDiscount, clearCart } =
     useCart();
-  const { user, isAuthenticated } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
 
   // Form State
   const [address, setAddress] = useState({

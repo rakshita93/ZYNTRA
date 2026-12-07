@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiHeart, FiShoppingCart, FiStar, FiCheck } from "react-icons/fi";
 import { FaHeart } from "react-icons/fa";

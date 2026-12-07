@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import "../../styles/home/promoBanner.css";
 import menBanner from "../../assets/images/banners/men-banner.png";

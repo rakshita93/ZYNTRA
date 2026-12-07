@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   FiTrash2,
@@ -19,7 +19,6 @@ function Cart() {
     totalItems,
     subtotal,
     originalTotal,
-    totalDiscount,
     shippingFee,
     finalTotal,
     appliedCoupon,

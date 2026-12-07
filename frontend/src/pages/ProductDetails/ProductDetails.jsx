@@ -1,5 +1,5 @@
 import "../../styles/pages/productDetails.css";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   FiHeart,
@@ -26,16 +26,21 @@ function ProductDetails() {
 
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState("M");
-  const [selectedColor, setSelectedColor] = useState("Default");
+  const selectedColor = "Default";
   const [added, setAdded] = useState(false);
   const [activeTab, setActiveTab] = useState("description");
+  const [prevId, setPrevId] = useState(id);
+
+  if (prevId !== id) {
+    setPrevId(id);
+    setQuantity(1);
+  }
 
   // Find product by id
   const product = productsData.find((p) => p.id === parseInt(id, 10));
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setQuantity(1);
   }, [id]);
 
   if (!product) {
@@ -63,8 +68,6 @@ function ProductDetails() {
     : isFashion
     ? ["XS", "S", "M", "L", "XL"]
     : ["Standard"];
-
-  const colors = ["Default", "Black", "Navy Blue", "Olive"];
 
   // Related products from same category
   const relatedProducts = productsData

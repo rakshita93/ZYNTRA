@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import "../../styles/home/hero.css";
 import heroModel from "../../assets/images/hero/hero-model.png";

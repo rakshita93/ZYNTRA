@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FiPackage,
@@ -60,25 +60,21 @@ const initialMockOrders = [
 ];
 
 function Orders() {
-  const [orders, setOrders] = useState([]);
-
-  useEffect(() => {
+  const [orders, setOrders] = useState(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEYS.ORDERS);
       if (stored) {
-        setOrders(JSON.parse(stored));
-      } else {
-        // Seed default order so user sees the UI immediately
-        setOrders(initialMockOrders);
-        localStorage.setItem(
-          STORAGE_KEYS.ORDERS,
-          JSON.stringify(initialMockOrders)
-        );
+        return JSON.parse(stored);
       }
+      localStorage.setItem(
+        STORAGE_KEYS.ORDERS,
+        JSON.stringify(initialMockOrders)
+      );
+      return initialMockOrders;
     } catch {
-      setOrders(initialMockOrders);
+      return initialMockOrders;
     }
-  }, []);
+  });
 
   const handleCancelOrder = (orderId) => {
     if (window.confirm("Are you sure you want to cancel this order?")) {

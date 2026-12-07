@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
-import { FiFilter, FiX, FiChevronDown } from "react-icons/fi";
+import { useState, useMemo } from "react";
+import { useParams } from "react-router-dom";
+import { FiFilter, FiX } from "react-icons/fi";
 import productsData from "../../data/products";
 import categoriesData from "../../data/categories";
 import ProductCard from "../../components/product/ProductCard";

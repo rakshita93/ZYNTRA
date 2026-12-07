@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FiFilter, FiX } from "react-icons/fi";
 import productsData from "../../data/products";
@@ -31,9 +31,12 @@ function Products() {
   const [sortBy, setSortBy] = useState("recommended");
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [prevSearchParams, setPrevSearchParams] = useState(searchParams.toString());
 
-  // Sync with searchParams
-  useEffect(() => {
+  // Sync with searchParams when URL query changes
+  const currentParamsStr = searchParams.toString();
+  if (prevSearchParams !== currentParamsStr) {
+    setPrevSearchParams(currentParamsStr);
     const q = searchParams.get("search") || searchParams.get("q") || "";
     setSearchQuery(q);
     const cat = searchParams.get("category");
@@ -41,7 +44,7 @@ function Products() {
     const filt = searchParams.get("filter");
     if (filt === "newArrival") setSortBy("newest");
     if (filt === "deals") setSortBy("deals");
-  }, [searchParams]);
+  }
 
   // Extract unique brands
   const availableBrands = useMemo(() => {

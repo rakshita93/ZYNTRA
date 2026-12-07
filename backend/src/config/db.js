@@ -15,18 +15,20 @@ const pool = new Pool({
 
 let isPostgresAvailable = false;
 
-// Test connection and auto-initialize tables if PostgreSQL is live
-pool.connect((err, client, release) => {
-  if (err) {
-    console.warn("⚠️ [PostgreSQL] Not connected or offline. Operating in resilient standalone fallback mode.");
-    isPostgresAvailable = false;
-  } else {
-    isPostgresAvailable = true;
-    console.log("✅ [PostgreSQL] Successfully connected to database:", process.env.DB_NAME || "zyntra_db");
-    release();
-    initializeSchema();
-  }
-});
+// Test connection and auto-initialize tables if PostgreSQL is live (skip during unit tests)
+if (process.env.NODE_ENV !== "test") {
+  pool.connect((err, client, release) => {
+    if (err) {
+      console.warn("⚠️ [PostgreSQL] Not connected or offline. Operating in resilient standalone fallback mode.");
+      isPostgresAvailable = false;
+    } else {
+      isPostgresAvailable = true;
+      console.log("✅ [PostgreSQL] Successfully connected to database:", process.env.DB_NAME || "zyntra_db");
+      release();
+      initializeSchema();
+    }
+  });
+}
 
 async function initializeSchema() {
   const schemaSQL = `

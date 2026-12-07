@@ -6,34 +6,36 @@ const redisUrl = process.env.REDIS_URL || "redis://redis:6379";
 let redisClient = null;
 let isRedisConnected = false;
 
-try {
-  redisClient = createClient({
-    url: redisUrl,
-    socket: {
-      connectTimeout: 2000,
-      reconnectStrategy: (retries) => {
-        if (retries > 3) return new Error("Redis connection attempts exhausted.");
-        return 1000;
+if (process.env.NODE_ENV !== "test") {
+  try {
+    redisClient = createClient({
+      url: redisUrl,
+      socket: {
+        connectTimeout: 2000,
+        reconnectStrategy: (retries) => {
+          if (retries > 3) return new Error("Redis connection attempts exhausted.");
+          return 1000;
+        },
       },
-    },
-  });
+    });
 
-  redisClient.on("connect", () => {
-    isRedisConnected = true;
-    console.log("✅ [Redis] Connected successfully to cache store.");
-  });
+    redisClient.on("connect", () => {
+      isRedisConnected = true;
+      console.log("✅ [Redis] Connected successfully to cache store.");
+    });
 
-  redisClient.on("error", (err) => {
+    redisClient.on("error", () => {
+      isRedisConnected = false;
+      // Silent warn so standalone dev does not crash
+    });
+
+    redisClient.connect().catch(() => {
+      isRedisConnected = false;
+      console.warn("⚠️ [Redis] Offline or unreachable. Caching layer is bypassed safely.");
+    });
+  } catch {
     isRedisConnected = false;
-    // Silent warn so standalone dev does not crash
-  });
-
-  redisClient.connect().catch(() => {
-    isRedisConnected = false;
-    console.warn("⚠️ [Redis] Offline or unreachable. Caching layer is bypassed safely.");
-  });
-} catch (e) {
-  isRedisConnected = false;
+  }
 }
 
 const getCache = async (key) => {
