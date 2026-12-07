@@ -8,7 +8,14 @@
     "dev": "nodemon src/server.js",
     "test": "node --test tests/api.test.js"
   },
-  "keywords": ["ecommerce", "zyntra", "express", "postgresql", "redis", "docker"],
+  "keywords": [
+    "ecommerce",
+    "zyntra",
+    "express",
+    "postgresql",
+    "redis",
+    "docker"
+  ],
   "author": "ZYNTRA Team",
   "license": "ISC",
   "type": "commonjs",
@@ -25,7 +32,9 @@
     "prisma": "^7.8.0",
     "redis": "^6.0.1"
   },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
   }
 }
